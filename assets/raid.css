@@ -13,8 +13,8 @@
 .raid{position:relative;background:var(--pine);color:#fff}
 .ecran{position:relative}
 .haut{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;--sol:7.5svh}
-.haut .vallee img{object-position:50% 100%}
-.haut .ombre{position:absolute;inset:0;pointer-events:none;background:radial-gradient(74% 92% at 0 34%,rgba(8,40,82,.62),rgba(8,40,82,.30) 52%,rgba(8,40,82,0) 78%)}
+.haut .vallee img{object-position:50% 86%}
+.haut .ombre{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(6,24,44,.42),rgba(6,24,44,0) 17%),radial-gradient(70% 88% at 0 44%,rgba(10,20,26,.58),rgba(10,20,26,.30) 52%,rgba(10,20,26,0) 80%)}
 .pilote{position:absolute;z-index:2;height:62svh;width:auto;max-width:none;left:42%;bottom:calc(var(--sol) - 7.7svh);transform-origin:45% 88%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;touch-action:pan-y;cursor:pointer}
 .pou,.voile,.monde{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pou{z-index:3}.voile{z-index:12}
@@ -147,8 +147,8 @@ footer{background:#111c16}
 img.av{opacity:1;transform:none;clip-path:polygon(0 0,0 0,-14% 100%,-14% 100%)}img.av.la{clip-path:polygon(0 0,114% 0,100% 100%,-14% 100%);transition:clip-path 1.15s cubic-bezier(.3,.7,.2,1)}
 
 @media (max-aspect-ratio:1/1){
- .haut{--sol:7svh}.haut .vallee img{object-position:42% 100%}
- .haut .ombre{background:linear-gradient(rgba(8,44,88,.42),rgba(8,44,88,.50) 40%,rgba(8,44,88,.10) 62%,rgba(8,44,88,0))}
+ .haut{--sol:7svh}.haut .vallee img{object-position:47% 100%}
+ .haut .ombre{background:linear-gradient(rgba(8,24,40,.46),rgba(8,24,40,.44) 40%,rgba(8,24,40,.10) 62%,rgba(8,24,40,0))}
  .pilote{height:auto;width:min(84vw,42svh);left:auto;right:4%;bottom:calc(var(--sol) - min(10.6vw,5.4svh))}
  .herbe{left:-70%;width:240%;min-width:0;bottom:calc(var(--sol) - 23vw)}}
 @media (max-width:900px){
@@ -179,3 +179,6 @@ img.av{opacity:1;transform:none;clip-path:polygon(0 0,0 0,-14% 100%,-14% 100%)}i
 @media (max-aspect-ratio:1/1) and (max-height:739px){.pilote{width:min(66vw,34svh)}}
 @media (max-width:380px){.top .brand{font-size:20px;gap:6px}.top .brand img{width:40px;height:40px}.top .lang{font-size:15px}.titre{padding-top:104px}.titre p{font-size:15px}.pret .etapes p,.pret .intro p{font-size:14.5px}.pret .intro p{line-height:1.34;margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+@media (min-width:1101px) and (max-width:1330px){.top .wrap{gap:20px}.top nav{gap:18px}.top .brand{font-size:23px;gap:12px}.top nav a,.top .lang{font-size:15px}}
+footer a{color:inherit}

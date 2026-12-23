@@ -48,13 +48,12 @@
     'void main(){vec2 T=o+((u-.5)*z+.5)*s+vec2(0.,y),m=o+vec2(.56,.40)*s,w=T;float d=texture2D(b,T).r;' +
     'for(int i=0;i<5;i++){w=m+(T-m)*(1.-v*(.06+.6*d))-c*(d-.30)*s;d=mix(d,texture2D(b,w).r,.6);}' +
     'w=clamp(w,vec2(.002),vec2(.998));vec4 D=texture2D(b,w);' +
-    'w.x+=D.b*sin(w.y*400.+t*2.8+br(w*3.)*16.)*.0011;' +
-    'float p1=fract(t*.055),p2=fract(t*.055+.5);vec2 f=vec2(.034*D.g,0.);' +
-    'vec3 q=mix(texture2D(a,w-f*(p1-.5)).rgb,texture2D(a,w-f*(p2-.5)).rgb,abs(p1*2.-1.));' +
-    'float l=1.-smoothstep(0.,.035,D.g),e=1./(d+.15);vec2 g=vec2((w.x-.5)*e*.20,e*.17);' +
+    
+    'vec3 q=texture2D(a,w-vec2(.007*D.g*sin(t*.11),0.)).rgb;' +
+    'float l=D.b,e=1./(d+.15);vec2 g=vec2((w.x-.5)*e*.20,e*.17);' +
     'float h=smoothstep(.47,.62,br(g+t*vec2(-.013,.004))*.7+br(g*2.3+t*vec2(-.021,.003))*.3)*l*k;' +
-    'q*=mix(vec3(1.07,1.06,1.03),vec3(.44,.53,.66),h);' +
-    'q*=1.+D.b*(br(vec2(w.x*2.4,w.y*7.)+t*vec2(-.11,.02))-.5)*.42;gl_FragColor=vec4(q,1.);}';
+    'q*=mix(vec3(1.05,1.045,1.03),vec3(.56,.60,.66),h);' +
+    'gl_FragColor=vec4(q,1.);}';
   function vallee(h) {
     var im = $('img', h), E = { x: 0, y: 0, v: 0, z: 1, haut: 0, k: +(h.dataset.ombre || .85), dessine: function () {} };
     function go() {
@@ -76,7 +75,7 @@
         });
         cv.setAttribute('aria-hidden', 'true'); im.after(cv);
         function taille() {
-          var w = h.clientWidth, H = h.clientHeight, d = Math.min(devicePixelRatio || 1, PETIT ? 1.6 : 1.5); if (!w || !H) return; cv.width = Math.round(w * d); cv.height = Math.round(H * d); g.viewport(0, 0, cv.width, cv.height);
+          var w = h.clientWidth, H = h.clientHeight, d = Math.min(devicePixelRatio || 1, PETIT ? 1.75 : 2, Math.sqrt((PETIT ? 1.6e6 : 5e6) / Math.max(1, w * H))); if (!w || !H) return; cv.width = Math.round(w * d); cv.height = Math.round(H * d); g.viewport(0, 0, cv.width, cv.height);
           var k = Math.max(w / im.naturalWidth, H / im.naturalHeight), sx = w / (im.naturalWidth * k), sy = H / (im.naturalHeight * k), p = getComputedStyle(im).objectPosition.split(' ').map(function (v) { return parseFloat(v) / 100; }); g.uniform2f(U.s, sx, sy); g.uniform2f(U.o, (1 - sx) * p[0], (1 - sy) * p[1]);
         }
         new ResizeObserver(taille).observe(h); taille();
@@ -211,7 +210,7 @@
       if (ng > .01) { x.fillStyle = '#fff'; flocons.forEach(function (f) { f.y += f.v * dt; f.x -= (moto.vx / W * .35 + .03 + Math.sin(t + f.d) * .015) * dt; if (f.y > 1) f.y = 0; f.x = (f.x % 1 + 1) % 1; x.globalAlpha = ng * (.35 + f.s * .14); x.beginPath(); x.arc(f.x * W, f.y * H * .86, f.s * (por ? .7 : 1), 0, 6.3); x.fill(); }); x.globalAlpha = 1; }
       /* textes, piquets, altimètre */
       et.forEach(function (l, k) { var b = bornes[k], o = pas(b[0], b[0] + .13, xb) * (1 - pas(b[1] - .13, b[1], xb)) * (k ? 1 : pas(.31, .42, p)), c = $('a', l); l.style.opacity = o.toFixed(3); c.style.pointerEvents = o > .6 ? '' : 'none'; l.style.transform = 'translate3d(' + lim(((k ? (Math.max(b[0], 0) + Math.min(b[1], 8)) / 2 : 1.2) - xb) * H * .06, por ? 0 : -46, por ? 14 : 46).toFixed(1) + 'px,0,0)'; });
-      pq.forEach(function (q) { var X = q.x * K * H - cam, vu = X > -120 && X < W + 120 && !(por && q.x < 2); q.e.style.visibility = vu ? 'visible' : 'hidden'; if (vu) { q.e.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + sol(q.x * K).toFixed(1) + 'px,0)'; q.e.classList.toggle('passe', xb > q.x - .04); } });
+      pq.forEach(function (q) { var X = q.x * K * H - cam, vu = X > -120 && X < W + 120 && !(por && q.x < 2); q.e.style.visibility = vu ? 'inherit' : 'hidden'; if (vu) { q.e.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + sol(q.x * K).toFixed(1) + 'px,0)'; q.e.classList.toggle('passe', xb > q.x - .04); } });
       var io = por ? 1 - pas(.62, .76, p) : 1 - pas(.70, .84, p); if (por) pqs.style.opacity = alti.style.opacity = pas(.76, .84, p).toFixed(3); intro.style.opacity = io.toFixed(3); intro.style.transform = 'translate3d(0,' + ((1 - pas(.28, .43, p)) * H * .05 - pas(.66, .90, p) * H * .07).toFixed(1) + 'px,0)'; intro.style.visibility = io < .01 ? 'hidden' : '';
       rep.style.transform = 'translate3d(0,' + lim(sol(xb * K), 0, H).toFixed(1) + 'px,0)';
     }
